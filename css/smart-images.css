@@ -1,0 +1,125 @@
+/* ============================================================
+   Smart Images — универсальный модуль подгонки любых фото.
+   Любое изображение любого размера/пропорций:
+   - масштабируется без искажений (object-fit: cover)
+   - кадрируется с фокусом на верхней части (center 20%),
+     чтобы лица никогда не обрезались
+   - плавно проявляется после загрузки
+   - показывает аккуратный fallback-градиент, пока файла нет
+   ============================================================ */
+
+.smart-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 80% 0%, rgba(216, 164, 143, .55), transparent 60%),
+    radial-gradient(100% 100% at 0% 100%, rgba(200, 164, 106, .55), transparent 65%),
+    linear-gradient(145deg, #efe4d6 0%, #e7d8c6 45%, #dccbb6 100%);
+  background-size: cover;
+  background-position: center 20%;
+}
+
+html[data-theme="dark"] .smart-media {
+  background:
+    radial-gradient(120% 90% at 80% 0%, rgba(216, 164, 143, .30), transparent 60%),
+    radial-gradient(100% 100% at 0% 100%, rgba(200, 164, 106, .30), transparent 65%),
+    linear-gradient(145deg, #2a2520 0%, #221e1a 45%, #1b1815 100%);
+}
+
+/* Мягкий переливающийся блик, пока фото грузится */
+.smart-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, .35) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: smartShimmer 1.8s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+
+.smart-media.is-loaded::before,
+.smart-media.is-error::before {
+  opacity: 0;
+  animation: none;
+}
+
+.smart-media__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .7s ease, transform 1.2s ease;
+  z-index: 2;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.smart-media.is-loaded .smart-media__img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.smart-media.is-error .smart-media__img {
+  display: none;
+}
+
+/* Аккуратный fallback, если файл ещё не положили */
+.smart-media__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, .92);
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+
+.smart-media__fallback::after {
+  content: "✦";
+  position: absolute;
+  font-size: 34px;
+  opacity: .5;
+  top: 12px;
+  right: 14px;
+  text-shadow: none;
+}
+
+.smart-media__fallback small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  text-transform: none;
+  opacity: .85;
+  font-weight: 500;
+}
+
+@keyframes smartShimmer {
+  0%   { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-media::before { animation: none; opacity: 0; }
+  .smart-media__img { transition: opacity .2s linear; transform: none; }
+}
