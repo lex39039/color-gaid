@@ -922,3 +922,33 @@ html[data-theme="dark"] .calc__group-label { color: var(--champagne); }
     transition-duration: .01ms !important;
   }
 }
+
+/* --- Плашка «Бесплатный гайд» --------------------------------------------- */
+.free-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--champagne) 0%, #E7CE9E 45%, var(--champagne-deep) 100%);
+  color: #241D10;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(168, 130, 63, .30);
+  animation: free-banner-in .45s ease-out both;
+}
+.free-banner__icon { font-size: 17px; line-height: 1; }
+.free-banner__text { line-height: 1.25; }
+@keyframes free-banner-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 380px) {
+  .free-banner { font-size: 11.5px; letter-spacing: .04em; padding: 11px 12px; }
+}
