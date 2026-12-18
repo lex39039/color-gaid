@@ -13,6 +13,7 @@ __pycache__/
 
 # Логи
 *.log
+bot.err
 
 # Прочее
 .idea/

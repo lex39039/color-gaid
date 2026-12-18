@@ -7,8 +7,9 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Загружаем переменные из .env, лежащего рядом с config.py
-load_dotenv(BASE_DIR / ".env")
+# Загружаем переменные из .env, лежащего рядом с config.py.
+# override=True — .env важнее переменных, уже экспортированных в окружение.
+load_dotenv(BASE_DIR / ".env", override=True)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 
