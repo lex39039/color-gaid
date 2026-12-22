@@ -13,6 +13,7 @@ import logging
 from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
+from aiogram.types import MenuButtonDefault
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
@@ -42,7 +43,7 @@ router = Router()
 # --- Тексты -----------------------------------------------------------------
 
 TEXT_WELCOME = (
-    "Добро пожаловать в <b>Color Gaid</b>! 💇‍♀️\n\n"
+    "Добро пожаловать в Color Gaid! 💇‍♀️\n\n"
     "Это система колориста для домашнего окрашивания:\n"
     "• бесплатный гайд — 5 фатальных ошибок, которые портят цвет;\n"
     "• полный платный гайд — пошаговая система из 3 шагов за 270 ₽.\n\n"
@@ -337,6 +338,7 @@ async def main() -> None:
     me = await bot.get_me()
     logging.info("Бот @%s запущен (polling)", me.username)
 
+    await bot.set_chat_menu_button(menu_button=MenuButtonDefault())
     await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
 
