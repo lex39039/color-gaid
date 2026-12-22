@@ -250,6 +250,24 @@
         ev.preventDefault();
         ev.stopPropagation();
         ev.stopImmediatePropagation();
+
+        /* Блокировка кнопок на 3 секунды от повторных нажатий */
+        var buttons = document.querySelectorAll("[data-action='buy']");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+        setTimeout(function () {
+          for (var i = 0; i < buttons.length; i++) buttons[i].disabled = false;
+        }, 3000);
+
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && tg.initData) {
+          /* Telegram Mini App: открываем чат с ботом и сразу закрываем окно */
+          try {
+            tg.openTelegramLink(BUY_LINK);
+            tg.close();
+            return;
+          } catch (e) { /* падаем в обычный переход */ }
+        }
+        /* Обычный внешний браузер */
         window.location.href = BUY_LINK;
       }, true);
     })();
