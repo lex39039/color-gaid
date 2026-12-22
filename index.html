@@ -19,6 +19,10 @@
 
   <link rel="stylesheet" href="css/smart-images.css">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- ЮKassa SimplePay: стили и скрипт платёжной формы (форма скрыта, стили изолированы классом .yoomoney-payment-form) -->
+  <link rel="stylesheet" href="https://yookassa.ru/integration/simplepay/css/yookassa_construct_form.css?v=1.38.0">
+  <script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.38.0" defer></script>
 </head>
 <body>
 
@@ -39,7 +43,6 @@
           <div class="brand__sub">колористика · система</div>
         </div>
       </div>
-      <div class="top__badge">Гайд · 270 ₽</div>
     </header>
 
     <!-- Hero -->
@@ -218,9 +221,6 @@
     <!-- Футер -->
     <footer class="footer">
       <div>© 2026 Color Gaid · колористика для дома</div>
-      <div class="footer__dev" id="dev-test" role="button" tabindex="0">
-        Тест: открыть платный гайд
-      </div>
     </footer>
   </div>
 
@@ -237,18 +237,46 @@
     </div>
   </div>
 
+  <!-- Платёжная форма ЮKassa (SimplePay). Скрыта: отправляется по клику на любую кнопку покупки -->
+  <form id="yookassa-form" class="yoomoney-payment-form" action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8" hidden style="display:none" aria-hidden="true">
+    <div class="ym-hidden-inputs">
+      <input name="shopSuccessURL" type="hidden" value="https://lex39039.github.io/color-gaid/pro.html">
+      <input name="shopFailURL" type="hidden" value="https://lex39039.github.io/color-gaid/index.html">
+    </div>
+    <input name="customerNumber" type="hidden" value="Доступ к платному гайду">
+    <div class="ym-payment-btn-block">
+      <div class="ym-input-icon-rub ym-display-none">
+        <input name="sum" placeholder="0.00" class="ym-input ym-sum-input ym-required-input" type="number" step="any" value="270">
+      </div>
+      <button data-text="Заплатить" class="ym-btn-pay ym-result-price" type="submit"><span class="ym-text-crop">Заплатить</span> <span class="ym-price-output"> 270,00&nbsp;₽</span></button>
+      <img src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.38.0" class="ym-logo" width="114" height="27" alt="ЮKassa">
+    </div>
+    <input name="shopId" type="hidden" value="1576148">
+  </form>
+
   <script src="js/smart-images.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Оплата ЮKassa для всех кнопок покупки (data-action="buy"):
+       перехватываем клик в фазе захвата раньше app.js и отправляем платёжную форму. -->
   <script>
-    // Секретная кнопка разработчика: прямой переход на страницу платного гайда.
     (function () {
-      var el = document.getElementById("dev-test");
-      if (!el) return;
-      function go() { window.location.href = "pro.html"; }
-      el.addEventListener("click", go);
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
-      });
+      var form = document.getElementById("yookassa-form");
+      if (!form) return;
+      var sent = false;
+
+      document.addEventListener("click", function (ev) {
+        var target = ev.target;
+        if (!target || !target.closest) return;
+        var btn = target.closest("[data-action='buy']");
+        if (!btn) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+        if (sent) return;
+        sent = true;
+        HTMLFormElement.prototype.submit.call(form);
+      }, true);
     })();
   </script>
 </body>
