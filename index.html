@@ -259,7 +259,7 @@
         }, 3000);
 
         var tg = window.Telegram && window.Telegram.WebApp;
-        if (tg && tg.initData) {
+        if (tg && typeof tg.openTelegramLink === "function") {
           /* Telegram Mini App: открываем чат с ботом и сразу закрываем окно */
           try {
             tg.openTelegramLink(BUY_LINK);
